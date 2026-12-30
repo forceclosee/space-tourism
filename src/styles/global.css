@@ -8,6 +8,14 @@
 }
 
 @theme {
+	/* colors */
+	--color-bg: oklch(0.1657 0.0222 275.03);
+
+	--color-text: oklch(0.8875 0.0463 277.51);
+	--color-text-white: oklch(1 0 0);
+
+	--color-text-error: oklch(0.7381 0.1586 22.22);
+
 	/* font family */
 	--font-sans: "Barlow", sans-serif;
 	--font-sans-condensed: "Barlow Condensed", sans-serif;
@@ -167,4 +175,15 @@
 			outline-width: 2px;
 		}
 	}
+}
+
+@utility squircle {
+	corner-shape: squircle;
+}
+
+@utility trim-capital {
+	text-box: trim-both cap alphabetic;
+}
+@utility trim-text {
+	text-box: trim-both cap text;
 }
