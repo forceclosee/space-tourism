@@ -1,0 +1,81 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/*.svg",
+			"!pnpm-lock.yaml",
+			"!pnpn-workspace.yaml",
+			"!**/*.md",
+			"!**/routeTree.gen.ts"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"linter": {
+		"enabled": true,
+		"includes": ["**", "!**/$.ts"],
+		"domains": {
+			"tailwind": "all",
+			"react": "all"
+		},
+		"rules": {
+			"style": {
+				"noDescendingSpecificity": "off",
+				"useComponentExportOnlyModules": "off"
+			},
+			"nursery": {
+				"useTailwindSortedClasses": {
+					"level": "on",
+					"fix": "safe"
+				},
+				"useTailwindStaticClassStrings": "on"
+			},
+			"performance": {
+				"noJsxPropsBind": "off"
+			}
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "off"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"bracketSameLine": true
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": true,
+			"bracketSameLine": true
+		}
+	},
+	"css": {
+		"formatter": {
+			"enabled": true
+		},
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"tailwind": {
+		"stylesheet": "./src/styles/global.css",
+		"attributes": ["class", "className", "classList"],
+		"mergeFunctions": ["clasList", "cn"]
+	}
+}
