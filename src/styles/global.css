@@ -1,1 +1,170 @@
 @import "tailwindcss";
+
+/* helper variable for fluid sizing */
+:root {
+	--fluid-vmin: 23.4375rem;
+	--fluid-vmax: 64rem;
+	--viewport-progress: progress(100vw, var(--fluid-vmin), var(--fluid-vmax));
+}
+
+@theme {
+	/* font family */
+	--font-sans: "Barlow", sans-serif;
+	--font-sans-condensed: "Barlow Condensed", sans-serif;
+	--font-serif: "Bellefair", serif;
+
+	/* letter spacing */
+	--tracking-1: 2.35px;
+	--tracking-2: 2.7px;
+	--tracking-3: 4.75px;
+
+	/* Spacing */
+	--spacing-preset-25: calc(2 / 16 * 1rem);
+	--spacing-preset-50: calc(4 / 16 * 1rem);
+	--spacing-preset-100: calc(8 / 16 * 1rem);
+	--spacing-preset-150: calc(12 / 16 * 1rem);
+	--spacing-preset-200: calc(16 / 16 * 1rem);
+	--spacing-preset-300: calc(24 / 16 * 1rem);
+	--spacing-preset-400: calc(32 / 16 * 1rem);
+	--spacing-preset-500: calc(40 / 16 * 1rem);
+	--spacing-preset-600: calc(48 / 16 * 1rem);
+	--spacing-preset-800: calc(64 / 16 * 1rem);
+	--spacing-preset-1000: calc(80 / 16 * 1rem);
+	--spacing-preset-1200: calc(96 / 16 * 1rem);
+	--spacing-preset-1600: calc(128 / 16 * 1rem);
+
+	/* static font sizes */
+	--text-200: calc(14 / 16 * 1rem);
+	--text-300: calc(15 / 16 * 1rem);
+	--text-400: calc(16 / 16 * 1rem);
+	--text-500: calc(18 / 16 * 1rem);
+	--text-600: calc(20 / 16 * 1rem);
+	--text-700: calc(24 / 16 * 1rem);
+	--text-800: calc(28 / 16 * 1rem);
+	--text-900: calc(32 / 16 * 1rem);
+	--text-1000: calc(40 / 16 * 1rem);
+	--text-1100: calc(56 / 16 * 1rem);
+	--text-1200: calc(80 / 16 * 1rem);
+	--text-1300: calc(96 / 16 * 1rem);
+	--text-1400: calc(144 / 16 * 1rem);
+
+	/* static font size fallback for unsupported browser not support progress function */
+	--text-fluid-200: var(--text-200);
+	--text-fluid-300: var(--text-300);
+	--text-fluid-400: var(--text-400);
+	--text-fluid-500: var(--text-500);
+	--text-fluid-700: var(--text-700);
+	--text-fluid-1100: var(--text-1100);
+	--text-fluid-1200: var(--text-1200);
+}
+
+@supports (font-size: calc(1rem * progress(100vw, 22.5rem, 75rem))) {
+	:root {
+		/* fluid font size for browser support progress function */
+		--text-fluid-200: calc(
+			var(--text-200) +
+			(var(--text-400) - var(--text-200)) *
+			var(--viewport-progress)
+		); /* 14px - 16px */
+
+		--text-fluid-300: calc(
+			var(--text-300) +
+			(var(--text-500) - var(--text-300)) *
+			var(--viewport-progress)
+		); /* 15px - 18px */
+
+		--text-fluid-400: calc(
+			var(--text-400) +
+			(var(--text-800) - var(--text-400)) *
+			var(--viewport-progress)
+		); /* 16px - 28px */
+
+		--text-fluid-500: calc(
+			var(--text-500) +
+			(var(--text-900) - var(--text-500)) *
+			var(--viewport-progress)
+		); /* 18px - 32px */
+
+		--text-fluid-700: calc(
+			var(--text-700) +
+			(var(--text-1100) - var(--text-700)) *
+			var(--viewport-progress)
+		); /* 24px - 56px */
+
+		--text-fluid-1100: calc(
+			var(--text-1100) +
+			(var(--text-1300) - var(--text-1100)) *
+			var(--viewport-progress)
+		); /* 56px - 96px */
+
+		--text-fluid-1200: calc(
+			var(--text-1200) +
+			(var(--text-1400) - var(--text-1200)) *
+			var(--viewport-progress)
+		); /* 80px - 144px */
+	}
+}
+
+@layer base {
+	/* 	RESET */
+
+	html {
+		/* Reserve scrollbar area */
+		scrollbar-gutter: stable;
+		/* Enable smooth scrolling for anchor links */
+		@media (prefers-reduced-motion: no-preference) {
+			scroll-behavior: smooth;
+		}
+		/* Enable keywords animations */
+		interpolate-size: allow-keywords;
+	}
+
+	body {
+		/* Improve text rendering */
+		-webkit-font-smoothing: antialiased;
+		/* hide horizontal overflow */
+		overflow-x: hidden;
+		/* set default font */
+		font-family: var(--font-sans);
+		/* set-default line height */
+		line-height: 1.5;
+
+		@supports (overflow-x: clip) {
+			overflow-x: clip;
+		}
+	}
+
+	/* remove vertical white space for some element */
+	@supports (text-box: trim-both cap text) {
+		h1,
+		h2,
+		h3,
+		label,
+		li,
+		button,
+		a {
+			text-box: trim-both cap text;
+		}
+	}
+
+	/* Improve media defaults */
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		inline-size: 100%;
+	}
+
+	/* improve focus styles */
+	* {
+		outline-offset: 3px;
+		/*outline-color: var(--color-amber);*/
+
+		&:focus-visible {
+			outline-style: solid;
+			outline-width: 2px;
+		}
+	}
+}
