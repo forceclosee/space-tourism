@@ -22,9 +22,9 @@
 	--font-serif: "Bellefair", serif;
 
 	/* letter spacing */
-	--tracking-1: 2.35px;
-	--tracking-2: 2.7px;
-	--tracking-3: 4.75px;
+	--tracking-100: 0.125em;
+	--tracking-200: 0.3em;
+	--tracking-300: 0.4em;
 
 	/* Spacing */
 	--spacing-preset-25: calc(2 / 16 * 1rem);
@@ -64,6 +64,10 @@
 	--text-fluid-700: var(--text-700);
 	--text-fluid-1100: var(--text-1100);
 	--text-fluid-1200: var(--text-1200);
+
+	/* z-index */
+	--z-bg: -1;
+	--z-menu: 500;
 }
 
 @supports (font-size: calc(1rem * progress(100vw, 22.5rem, 75rem))) {
@@ -136,6 +140,8 @@
 		font-family: var(--font-sans);
 		/* set-default line height */
 		line-height: 1.5;
+		/* set default font-weight */
+		font-weight: 400;
 
 		@supports (overflow-x: clip) {
 			overflow-x: clip;
@@ -168,11 +174,31 @@
 	/* improve focus styles */
 	* {
 		outline-offset: 3px;
-		/*outline-color: var(--color-amber);*/
+		outline-color: var(--color-text);
 
 		&:focus-visible {
 			outline-style: solid;
 			outline-width: 2px;
+		}
+	}
+}
+
+@layer components {
+	@media (prefers-reduced-motion: no-preference) {
+		.hamburger-transition-timing {
+			& > * {
+				transition:
+					translate 0.5s 0.5s,
+					opacity 0.5s 0.2s,
+					rotate 0.5s;
+			}
+
+			&[aria-expanded="true"] > * {
+				transition:
+					translate 0.5s,
+					opacity 0.2s,
+					rotate 0.5s 0.5s;
+			}
 		}
 	}
 }
@@ -186,4 +212,43 @@
 }
 @utility trim-text {
 	text-box: trim-both cap text;
+}
+
+@utility overlay-underline {
+	background:
+		linear-gradient(
+			var(
+					--underline-color,
+					color-mix(in oklch, var(--color-text-white) 60%, transparent)
+				)
+				0 0
+		)
+		bottom / var(--d, 0) 3px no-repeat;
+	transition: 0.3s;
+
+	&:hover:not([data-status]) {
+		--underline-color: color-mix(
+			in oklch,
+			var(--color-text-white) 60%,
+			transparent
+		);
+		--d: 100%;
+	}
+
+	&[data-status] {
+		--underline-color: var(--color-text-white);
+		--d: 100%;
+	}
+}
+
+@utility z-bg {
+	z-index: var(--z-bg);
+}
+
+@utility z-menu {
+	z-index: var(--z-menu);
+}
+
+@utility z-menu-trigger {
+	z-index: calc(var(--z-menu) + 1);
 }

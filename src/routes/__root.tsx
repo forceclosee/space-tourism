@@ -12,6 +12,11 @@ import { site } from "#/lib/site";
 import globalCss from "#/styles/global.css?url";
 import favicon from "/icon.svg";
 
+import "@fontsource/barlow";
+import "@fontsource/barlow-condensed";
+import "@fontsource/bellefair";
+import Layout from "#/components/layouts/layout";
+
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
@@ -102,8 +107,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body suppressHydrationWarning>
-				{children}
+			<body suppressHydrationWarning className="relative">
+				<Layout>{children}</Layout>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

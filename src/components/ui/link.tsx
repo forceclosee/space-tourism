@@ -4,7 +4,7 @@ import { createLink, type LinkComponent } from "@tanstack/react-router";
 import { cn } from "#/utils/class-helper";
 
 interface Props extends ComponentPropsWithRef<"a"> {
-	variant?: "plain" | "primary";
+	variant?: "plain" | "primary" | "nav";
 }
 
 const BaseLink = ({
@@ -18,13 +18,15 @@ const BaseLink = ({
 		<a
 			ref={ref}
 			className={cn(
-				"flex cursor-pointer items-center justify-center font-medium text-text transition-[scale] duration-200 max-block-max max-inline-max trim-text *:shrink-0 active:not-aria-disabled:scale-95",
+				"flex cursor-pointer items-center justify-center text-text duration-200 max-inline-max trim-text *:shrink-0 active:not-aria-disabled:scale-95",
 
 				{
-					"rounded-lg px-4 max-block-max min-block-10 squircle":
+					"rounded-lg px-4 transition-[scale] max-block-max min-block-10 squircle":
 						variant === "primary",
 				},
-
+				{
+					"text-text-white uppercase min-block-24": variant === "nav",
+				},
 				className,
 			)}
 			{...props}>
