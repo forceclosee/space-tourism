@@ -77,7 +77,7 @@ export default function MobileNav() {
 										<Link
 											variant="nav"
 											{...link}
-											className="justify-start gap-3 ps-preset-400 min-block-0 min-inline-63.5 data-status:border-e-3 data-status:border-text-white">
+											className="justify-start gap-3 border-e-3 border-transparent ps-preset-400 transition-[border-color] duration-300 min-block-0 min-inline-63.5 data-status:border-text-white">
 											<span>{link.label.number}</span>
 											<span className="text-text-white/70">
 												{link.label.text}
