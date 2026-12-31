@@ -3,5 +3,9 @@ allowBuilds:
   lightningcss: true
   sharp: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@fontsource/barlow@6.0.2'
+  - '@fontsource/barlow-condensed@6.0.2'
+  - '@fontsource/bellefair@6.0.1'
 packages:
   - .

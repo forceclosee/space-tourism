@@ -75,7 +75,7 @@
 	},
 	"tailwind": {
 		"stylesheet": "./src/styles/global.css",
-		"attributes": ["class", "className", "classList"],
+		"attributes": ["class", "className", "classList", "listClassName"],
 		"mergeFunctions": ["clasList", "cn"]
 	}
 }
