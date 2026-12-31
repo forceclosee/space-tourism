@@ -1,4 +1,20 @@
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+const twMerge = extendTailwindMerge({
+	extend: {
+		theme: {
+			text: [
+				"fluid-200",
+				"fluid-300",
+				"fluid-400",
+				"fluid-500",
+				"fluid-700",
+				"fluid-1100",
+				"fluid-1200",
+			],
+		},
+	},
+});
 
 type ClassValue =
 	| string
