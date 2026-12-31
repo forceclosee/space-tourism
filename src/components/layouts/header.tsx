@@ -4,7 +4,7 @@ import Nav from "./nav";
 
 export default function Header() {
 	return (
-		<header className="mx-auto flex items-center justify-between gap-preset-500 ps-preset-300 pe-4.5 inline-full max-inline-360 md:ps-preset-500 md:pe-0 lg:py-10 lg:ps-preset-800">
+		<header className="mx-auto flex items-center justify-between gap-preset-500 ps-preset-300 pe-4.5 inline-full max-inline-header-max-width md:ps-preset-500 md:pe-0 lg:py-10 lg:ps-preset-800">
 			<Logo className="shrink-0" />
 
 			<span

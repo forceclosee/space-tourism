@@ -23,7 +23,7 @@
 
 	/* letter spacing */
 	--tracking-100: 0.125em;
-	--tracking-200: 0.3em;
+	--tracking-200: 0.143em;
 	--tracking-300: 0.4em;
 
 	/* Spacing */
@@ -56,6 +56,7 @@
 	--text-1300: calc(96 / 16 * 1rem);
 	--text-1400: calc(144 / 16 * 1rem);
 
+	/* everytime update token also update config lib/class-helper.ts */
 	/* static font size fallback for unsupported browser not support progress function */
 	--text-fluid-200: var(--text-200);
 	--text-fluid-300: var(--text-300);
@@ -68,6 +69,10 @@
 	/* z-index */
 	--z-bg: -1;
 	--z-menu: 500;
+
+	/* wrapper sizing */
+	--spacing-header-max-width: calc(1440 / 16 * 1rem);
+	--spacing-content-max-width: calc(1110 / 16 * 1rem);
 }
 
 @supports (font-size: calc(1rem * progress(100vw, 22.5rem, 75rem))) {
@@ -185,6 +190,7 @@
 
 @layer components {
 	@media (prefers-reduced-motion: no-preference) {
+		/* close: rotate first, translate and opacity delay */
 		.hamburger-transition-timing {
 			& > * {
 				transition:
@@ -193,6 +199,7 @@
 					rotate 0.5s;
 			}
 
+			/* open: translate and opacity first, rotate delay */
 			&[aria-expanded="true"] > * {
 				transition:
 					translate 0.5s,
