@@ -1,13 +1,15 @@
+import { useId, useRef, useState } from "react";
+import { FocusTrap } from "focus-trap-react";
+
 import { navLinks } from "#/lib/navLinks";
 import { For, Show } from "#/lib/rendering-helper";
-import { useId, useRef, useState } from "react";
-import { Button } from "../ui/button";
-import { Link } from "../ui/link";
-import { cn } from "#/utils/class-helper";
-import { FocusTrap } from "focus-trap-react";
 import { useOutsideClick } from "#/hooks/use-outside-click";
 import { usePreventScroll } from "#/hooks/use-prevent-scroll";
 import { useDelayUnmount } from "#/hooks/use-delay-unmount";
+import { cn } from "#/utils/class-helper";
+
+import { Button } from "#/components/ui/button";
+import { Link } from "#/components/ui/link";
 
 export default function MobileNav() {
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -78,7 +80,7 @@ export default function MobileNav() {
 											variant="nav"
 											{...link}
 											className="justify-start gap-3 border-e-3 border-transparent ps-preset-400 transition-[border-color] duration-300 min-block-0 min-inline-63.5 data-status:border-text-white">
-											<span>{link.label.number}</span>
+											<span aria-hidden>{link.label.number}</span>
 											<span className="text-text-white/70">
 												{link.label.text}
 											</span>

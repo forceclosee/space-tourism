@@ -1,8 +1,7 @@
 import { For } from "#/lib/rendering-helper";
-
-import { Link } from "../ui/link";
-
 import { navLinks } from "#/lib/navLinks";
+
+import { Link } from "#/components/ui/link";
 
 export default function Nav() {
 	return (
@@ -12,7 +11,7 @@ export default function Nav() {
 					{(link) => (
 						<li>
 							<Link variant="nav" {...link} className="gap-3 overlay-underline">
-								<span>{link.label.number}</span>
+								<span aria-hidden>{link.label.number}</span>
 								<span className="text-text-white/70">{link.label.text}</span>
 							</Link>
 						</li>
