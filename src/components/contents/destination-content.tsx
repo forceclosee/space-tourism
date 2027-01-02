@@ -56,7 +56,6 @@ export default function DestinationContent() {
 					keyExtractor={(destination) => destination.slugifiedName}>
 					{(destination) => (
 						<Tabs.Panel<SlugifiedDestinationName>
-							variant="destination"
 							value={destination.slugifiedName}>
 							<article className="text-center lg:text-start">
 								<div>
