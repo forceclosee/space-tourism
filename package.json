@@ -11,6 +11,7 @@
 		"generate-routes": "vite build",
 		"build": "vite build",
 		"preview": "vite preview",
+		"typecheck": "tsc --noEmit",
 		"format": "biome format",
 		"lint": "biome lint",
 		"check": "biome check",
