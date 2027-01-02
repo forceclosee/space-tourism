@@ -25,7 +25,7 @@ export const Route = createFileRoute("/destination/")({
 
 function Destination() {
 	return (
-		<div className="mx-auto grid grid-rows-[auto_1fr] gap-13 p-preset-300 block-full inline-full max-inline-content-max-width md:gap-17 md:p-preset-500 lg:gap-32 lg:pbe-preset-1600">
+		<div className="mx-auto grid grid-rows-[auto_1fr] gap-13 p-preset-300 block-full inline-full max-inline-content-max-width md:gap-17 md:p-preset-500 lg:gap-32 lg:px-14 lg:pbe-preset-1600">
 			<h1 className="text-center md:text-start">
 				<span className="text-text-white/60" aria-hidden>
 					01

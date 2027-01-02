@@ -19,11 +19,11 @@ export default function DestinationContent() {
 	});
 
 	return (
-		<div className="grid content-center justify-items-center gap-13 max-block-max md:gap-19 lg:grid-cols-2 lg:gap-preset-1600">
+		<div className="grid content-center justify-items-center gap-13 max-block-max md:gap-19 lg:grid-cols-2 lg:gap-0">
 			<img
 				src={currentDestination ? currentDestination?.images : ""}
 				alt={currentDestination ? `The ${currentDestination.name}` : ""}
-				className="max-inline-[46%] md:max-inline-[44%] lg:max-inline-[97%]"
+				className="max-inline-[46%] md:max-inline-[44%] lg:max-inline-[89%]"
 			/>
 
 			<Tabs.Root<SlugifiedDestinationName>
@@ -56,6 +56,7 @@ export default function DestinationContent() {
 					keyExtractor={(destination) => destination.slugifiedName}>
 					{(destination) => (
 						<Tabs.Panel<SlugifiedDestinationName>
+							variant="destination"
 							value={destination.slugifiedName}>
 							<article className="text-center lg:text-start">
 								<div>

@@ -23,7 +23,7 @@ function Root<T extends string>({
 			className={cn(
 				"grid inline-full",
 				{
-					"grid-rows-[auto_1fr] justify-items-center gap-9 md:gap-10 lg:justify-items-start lg:gap-14.5":
+					"grid-rows-[auto_1fr] justify-items-center lg:justify-items-start":
 						variant === "destination",
 				},
 				className,
@@ -38,24 +38,29 @@ interface ListProps
 
 function List({ children, className, variant, ...props }: ListProps) {
 	return (
-		<BaseTabs.List
-			{...props}
-			className={cn(
-				"relative z-1 flex",
-				{ "gap-preset-400": variant === "destination" },
-				className,
-			)}>
-			{children}
-			<BaseTabs.Indicator
+		<div
+			className={cn({
+				"md:px-22 lg:ps-20 lg:pe-0": variant === "destination",
+			})}>
+			<BaseTabs.List
+				{...props}
 				className={cn(
-					"absolute top-0 left-0 z-1 translate-x-(--active-tab-left) transition-[translate,width] duration-150 ease-in-out block-full inline-(--active-tab-width)",
-					{
-						"border-be-3 border-text-white": variant === "destination",
-					},
+					"relative z-1 flex",
+					{ "gap-preset-400": variant === "destination" },
 					className,
-				)}
-			/>
-		</BaseTabs.List>
+				)}>
+				{children}
+				<BaseTabs.Indicator
+					className={cn(
+						"absolute top-0 left-0 z-1 translate-x-(--active-tab-left) transition-[translate,width] duration-150 ease-in-out block-full inline-(--active-tab-width)",
+						{
+							"border-be-3 border-text-white": variant === "destination",
+						},
+						className,
+					)}
+				/>
+			</BaseTabs.List>
+		</div>
 	);
 }
 
@@ -82,12 +87,25 @@ function Tab<T extends string>({ className, variant, ...props }: TabProps<T>) {
 }
 
 interface PanelProps<T extends string>
-	extends Omit<BaseTabs.Panel.Props, "value" | "className"> {
+	extends Omit<BaseTabs.Panel.Props, "value" | "className">,
+		SharedProps {
 	value: T;
 }
 
-function Panel<T extends string>(props: PanelProps<T>) {
-	return <BaseTabs.Panel {...props} />;
+function Panel<T extends string>({
+	variant,
+	className,
+	...props
+}: PanelProps<T>) {
+	return (
+		<BaseTabs.Panel
+			{...props}
+			className={cn({
+				"py-9 md:px-22 md:py-10 lg:py-14.5 lg:ps-20 lg:pe-0":
+					variant === "destination",
+			})}
+		/>
+	);
 }
 
 export const Tabs = { Root, List, Panel, Tab };
