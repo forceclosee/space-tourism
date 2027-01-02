@@ -34,7 +34,7 @@ function Home() {
 					variant="cta"
 					to="/destination"
 					search={{
-						destination: "moon",
+						name: "moon",
 					}}
 					className="self-center uppercase lg:justify-self-end">
 					Explore

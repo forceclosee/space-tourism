@@ -52,7 +52,7 @@ const navLinks = linkOptions([
 	{
 		to: "/destination",
 		search: {
-			destination: "moon",
+			name: "moon",
 		},
 		label: {
 			number: "01",

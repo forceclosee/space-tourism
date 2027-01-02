@@ -12,7 +12,7 @@ const routeApi = getRouteApi("/destination/");
 export default function DestinationContent() {
 	const destinations = routeApi.useLoaderData();
 
-	const { destination: currentDestinationName } = routeApi.useSearch();
+	const { name: currentDestinationName } = routeApi.useSearch();
 
 	const currentDestination = destinations.find((destination) => {
 		return destination.slugifiedName === currentDestinationName;
@@ -42,7 +42,7 @@ export default function DestinationContent() {
 									<Link
 										variant="tab"
 										to="/destination"
-										search={{ destination: destination.slugifiedName }}
+										search={{ name: destination.slugifiedName }}
 									/>
 								}>
 								{destination.name}
