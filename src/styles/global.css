@@ -72,7 +72,7 @@
 
 	/* wrapper sizing */
 	--spacing-header-max-width: calc(1440 / 16 * 1rem);
-	--spacing-content-max-width: calc(1110 / 16 * 1rem);
+	--spacing-content-max-width: calc(1190 / 16 * 1rem);
 }
 
 @supports (font-size: calc(1rem * progress(100vw, 22.5rem, 75rem))) {
@@ -185,6 +185,23 @@
 			outline-style: solid;
 			outline-width: 2px;
 		}
+	}
+
+	/* TYPOGRAPHY */
+	h1 {
+		@apply text-fluid-400 font-sans-condensed tracking-200 text-text-white uppercase;
+	}
+
+	h2 {
+		@apply font-serif text-fluid-1100 text-text-white uppercase;
+	}
+
+	h3 {
+		@apply text-200 tracking-100 font-sans-condensed;
+	}
+
+	p {
+		@apply text-fluid-300 leading-[1.8];
 	}
 }
 
